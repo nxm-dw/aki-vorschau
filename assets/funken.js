@@ -66,10 +66,7 @@ const AKI = window.AKI = { aus: matchMedia("(prefers-reduced-motion:reduce)").ma
       if (titel) {
         const z = document.createElement("canvas"), tr = titel.getBoundingClientRect(), cs = getComputedStyle(titel);
         z.width = Math.ceil(tr.width); z.height = Math.ceil(tr.height); if (!z.width) return;
-        const g = z.getContext("2d", { willReadFrequently: true }); g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.textBaseline = "alphabetic";
-        if ("letterSpacing" in g) g.letterSpacing = cs.letterSpacing;
-        titel.querySelectorAll(".wort").forEach((w) => { const q = w.getBoundingClientRect(), m = g.measureText(w.textContent);
-          g.fillText(w.textContent, q.left - tr.left, q.top - tr.top + (q.height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2); });
+        const g = z.getContext("2d", { willReadFrequently: true }); g.roundRect(0, 0, z.width, z.height, 14); g.fill();
         f.maske = { x: tr.left - o.left, y: tr.top - o.top, w: z.width, h: z.height, d: g.getImageData(0, 0, z.width, z.height).data };
       }
     };

@@ -27,9 +27,10 @@
   const io = new IntersectionObserver((e) => e.forEach((i) => { if (i.isIntersecting) { spiel(i.target); io.unobserve(i.target); } }), { rootMargin: "0px 0px -22% 0px" });
   document.querySelectorAll(".verb").forEach((v) => { io.observe(v); v.addEventListener("mouseenter", () => { if (!v.getAnimations({ subtree: true }).some((a) => a.playState === "running")) spiel(v); }); });
 
-  // Typenschild kippt mit dem Mauszeiger, der Glanz wandert mit
-  const s = document.querySelector(".schild"); if (s && matchMedia("(hover:hover)").matches) s.parentElement.addEventListener("pointermove", (e) => {
-    if (AKI.aus) return; const r = s.parentElement.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    s.style.setProperty("--kx", `${(x - .5) * 9}deg`); s.style.setProperty("--ky", `${(.5 - y) * 7}deg`); s.style.setProperty("--gl", `${x * 100}%`);
+  // Schilder kippen leicht mit dem Mauszeiger, der Glanz wandert mit
+  if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".tafel:not(.art)").forEach((s) => {
+    s.addEventListener("pointermove", (e) => { if (AKI.aus) return; const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, g = Math.min(1, 420 / r.width);
+      s.style.setProperty("--kx", `${(x - .5) * 9 * (.5 + g / 2)}deg`); s.style.setProperty("--ky", `${(.5 - y) * 8}deg`); s.style.setProperty("--gl", `${x * 100}%`); });
+    s.addEventListener("pointerleave", () => ["--kx", "--ky", "--gl"].forEach((v) => s.style.removeProperty(v)));
   });
 })();

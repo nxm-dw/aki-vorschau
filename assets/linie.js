@@ -6,10 +6,10 @@
   let pkt = [], W, H, d, weit = 0, gezeigt = -1, heiss = [], r = 13;
   const lage = () => {
     const q = b.getBoundingClientRect(); W = q.width; H = q.height; d = Math.min(1.5, devicePixelRatio || 1); c.width = W * d; c.height = H * d; funken.mass();
-    const schmal = W < 800, li = [...b.querySelectorAll("li")].map((l) => { const z = l.getBoundingClientRect(); return { y: z.top - q.top + z.height / 2 }; });
-    r = schmal ? 10 : 17; const mx = schmal ? 24 : W / 2, am = schmal ? 7 : Math.min(70, W * .045); pkt = []; let px = mx, py = 0, rest = 0;
-    const bahn = (y) => { const a = li[0].y, e = li[1] ? li[1].y - li[0].y : 300; return mx + am * Math.cos((y - a) / e * Math.PI) * (schmal ? 1 : 1); };
-    for (let y = 0; y < H; y += 1) { const nx = bahn(y), l = Math.hypot(nx - px, 1); rest += l; if (rest > r * .52) { const w = Math.atan2(1, nx - px); pkt.push([nx, y, w]); rest = 0; } px = nx; py = y; }
+    const schmal = W < 800, li = [...b.querySelectorAll("li")].map((l) => { const z = l.getBoundingClientRect(); return { oben: z.top - q.top, unten: z.bottom - q.top }; });
+    r = schmal ? 9 : 12; const mx = schmal ? 28 : W / 2, start = li[0].oben - 26, ende = li.at(-1).unten + 26; pkt = []; let px = mx, rest = 0;
+    const bahn = (y) => mx + 1.6 * Math.sin(y / 37) + Math.sin(y / 13); // von Hand geführt, also nicht ganz gerade
+    for (let y = start; y < ende; y += 1) { const nx = bahn(y), l = Math.hypot(nx - px, 1); rest += l; if (rest > r * .52) { const w = Math.atan2(1, nx - px); pkt.push([nx, y, w]); rest = 0; } px = nx; }
     heiss = new Float32Array(pkt.length); gezeigt = -1;
   };
   // Anlassfarben neben der Naht: blau, violett, strohgelb, in feinen Stufen
